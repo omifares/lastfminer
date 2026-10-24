@@ -7,5 +7,5 @@ services:
     ports:
       - "4849:8080"
     volumes:
-      - ./config.json:/app/config.json
-      - /media/HDD/navidrome/musics:/musics
+      - ./data:/app/data
+      - /media/HDD/subsonic/musics:/musics

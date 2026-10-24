@@ -14,12 +14,9 @@ import (
 	"strings"
 	"sync"
 	"time"
-)
 
-type Config struct {
-	Username string `json:"username"`
-	Limit    int    `json:"limit"`
-}
+	"github.com/omifares/lastfminer/config"
+)
 
 type Recommendation struct {
 	Artist string
@@ -29,7 +26,7 @@ type Recommendation struct {
 const MAX_QUEUE = 500
 
 var (
-	appConfig    Config
+	appConfig    config.Config
 	lastRecs     []Recommendation
 	queue        = make(chan Recommendation, MAX_QUEUE)
 	OutputDir    = "/musics"
@@ -41,13 +38,21 @@ var (
 func broadcast(msg string) {
 	clientsMutex.Lock()
 	defer clientsMutex.Unlock()
+
 	for client := range clients {
-		client <- msg
+		select {
+		case client <- msg:
+		default:
+		}
 	}
 }
 
 func init() {
-	loadConfig()
+	var err error
+	appConfig, err = config.LoadConfig()
+	if err != nil {
+		log.Fatal(err)
+	}
 
 	go func() {
 		for rec := range queue {
@@ -86,23 +91,6 @@ func startWeeklyCron() {
 	}
 }
 
-// Configs
-
-func loadConfig() {
-	file, err := os.ReadFile("config.json")
-	if err == nil {
-		json.Unmarshal(file, &appConfig)
-	}
-	if appConfig.Limit <= 0 {
-		appConfig.Limit = 10
-	}
-}
-
-func saveConfig() {
-	data, _ := json.MarshalIndent(appConfig, "", "  ")
-	os.WriteFile("config.json", data, 0644)
-}
-
 // Handles e web-server
 
 func main() {
@@ -111,8 +99,6 @@ func main() {
 	http.HandleFunc("/sync", handleSync)
 	http.HandleFunc("/download", handleDownload)
 	http.HandleFunc("/download-all", handleDownloadAll)
-
-	// Nova rota para as notificações em tempo real
 	http.HandleFunc("/events", handleEvents)
 
 	log.Println("Servidor lastfm-miner em http://localhost:8080")
@@ -130,7 +116,7 @@ func handleEvents(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	messageChan := make(chan string)
+	messageChan := make(chan string, 32)
 	clientsMutex.Lock()
 	clients[messageChan] = true
 	clientsMutex.Unlock()
@@ -165,8 +151,12 @@ func handleSettings(w http.ResponseWriter, r *http.Request) {
 		appConfig.Limit = l
 	}
 
-	saveConfig()
-	log.Printf("⚙️ Configurações salvas: User=%s, LidarrURL=%s, Limite=%d", appConfig.Username, appConfig.Limit)
+	if err := config.SaveConfig(appConfig); err != nil {
+		log.Printf("Erro ao guardar configuração: %v", err)
+		http.Error(w, "Erro ao guardar configuração", http.StatusInternalServerError)
+		return
+	}
+	log.Printf("⚙️ Configurações salvas: User=%s, Limite=%d", appConfig.Username, appConfig.Limit)
 	w.Write([]byte("✓ Credenciais salvas e sincronizadas!"))
 }
 
