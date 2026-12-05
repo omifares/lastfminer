@@ -7,36 +7,22 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+
+	"github.com/omifares/lastfminer/mixes"
 )
 
 const (
-	SourceLastFM  = "lastfm"
-	SourceLibrary = "library"
-	SourceManual  = "manual"
+	SourceLastFM     = "lastfm"
+	SourceLibrary    = "library"
+	SourceManual     = "manual"
+	SourceSpotifyCSV = "spotify_csv"
 
 	UpdateReplace = "replace"
 	UpdateAppend  = "append"
 )
 
-type Track struct {
-	Artist string `json:"artist"`
-	Title  string `json:"title"`
-}
-
-type Mix struct {
-	ID           string   `json:"id"`
-	Name         string   `json:"name"`
-	Enabled      bool     `json:"enabled"`
-	Source       string   `json:"source"`
-	Genre        string   `json:"genre,omitempty"`
-	Artists      []string `json:"artists,omitempty"`
-	Exclude      []string `json:"exclude,omitempty"`
-	ManualTracks []Track  `json:"manual_tracks,omitempty"`
-	Tracks       int      `json:"tracks"`
-	Schedule     string   `json:"schedule"`
-	UpdateMode   string   `json:"update_mode"`
-	Preserve     bool     `json:"preserve"`
-}
+type Track = mixes.Track
+type Mix = mixes.Mix
 
 type Config struct {
 	Username       string `json:"username"`
@@ -105,7 +91,6 @@ func SaveConfig(c Config) error {
 		return err
 	}
 	tmpName := tmp.Name()
-
 	defer os.Remove(tmpName)
 
 	if _, err := tmp.Write(data); err != nil {
@@ -131,16 +116,17 @@ func (c Config) Validate() error {
 	ids := make(map[string]bool)
 
 	for _, m := range c.Mixes {
-		if strings.TrimSpace(m.ID) == "" {
+		id := strings.TrimSpace(m.ID)
+		if id == "" {
 			return fmt.Errorf("cada mix precisa de um ID")
 		}
-		if ids[m.ID] {
+		if ids[id] {
 			return fmt.Errorf("ID de mix duplicado: %q", m.ID)
 		}
-		ids[m.ID] = true
+		ids[id] = true
 
 		switch m.Source {
-		case SourceLastFM, SourceLibrary, SourceManual:
+		case SourceLastFM, SourceLibrary, SourceManual, SourceSpotifyCSV:
 		default:
 			return fmt.Errorf("fonte inválida no mix %q: %q", m.ID, m.Source)
 		}
@@ -162,9 +148,7 @@ func (c Config) Validate() error {
 			for _, t := range m.ManualTracks {
 				if strings.TrimSpace(t.Artist) == "" ||
 					strings.TrimSpace(t.Title) == "" {
-					return fmt.Errorf(
-						"faixa manual incompleta no mix %q", m.ID,
-					)
+					return fmt.Errorf("faixa manual incompleta no mix %q", m.ID)
 				}
 			}
 		}

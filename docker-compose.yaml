@@ -8,4 +8,6 @@ services:
       - "4849:8080"
     volumes:
       - ./data:/app/data
-      - /media/HDD/subsonic/musics:/musics
+      - /media/HDD2/subsonic/music:/music
+      - /media/HDD2/subsonic/downloads:/downloads
+      - /media/HDD2/subsonic/playlists:/playlists

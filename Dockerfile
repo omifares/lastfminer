@@ -15,7 +15,12 @@ FROM alpine:latest
 # - py-mutagem: Used to chage mp3 cover
 # - curl: To download yt-dlp
 RUN apk add --no-cache ffmpeg nodejs python3 py3-mutagen curl ca-certificates && \
-    curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp && \
+    printf '#!/bin/sh\nexec python3 -c "from mutagen._tools.mid3v2 import entry_point; entry_point()" "$@"\n' \
+      > /usr/local/bin/mid3v2 && \
+    chmod +x /usr/local/bin/mid3v2 && \
+    mid3v2 --help >/dev/null && \
+    curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp \
+      -o /usr/local/bin/yt-dlp && \
     chmod a+rx /usr/local/bin/yt-dlp
 
 WORKDIR /app
