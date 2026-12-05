@@ -1,0 +1,30 @@
+{{define "page-lastfm"}}
+    <section class="page" id="page-lastfm">
+        <div class="head">
+            <div>
+                <h1>Configuração Last.fm</h1>
+                <p class="sub">Usuário e limite de recomendações.</p>
+            </div>
+        </div>
+
+        <form id="settings-form" action="/settings" method="post" class="panel">
+            <div class="grid">
+                <div>
+                    <label for="username">Usuário Last.fm</label>
+                    <input id="username" name="username" value="{{.Username}}" required>
+                </div>
+
+                <div>
+                    <label for="limit">Limite de recomendações</label>
+                    <input id="limit" name="limit" type="number" min="1" value="{{.Limit}}" required>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="primary" type="submit">Salvar configuração</button>
+            </div>
+
+            <div id="settings-status" class="notice"></div>
+        </form>
+    </section>
+{{end}}

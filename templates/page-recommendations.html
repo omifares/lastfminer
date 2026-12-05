@@ -1,0 +1,23 @@
+{{define "page-recommendations"}}
+    <section class="page" id="page-recommendations">
+        <div class="head">
+            <div>
+                <h1>Recomendações Last.fm</h1>
+                <p class="sub">Sincronize e escolha o que baixar.</p>
+            </div>
+
+            <div class="actions" style="margin-top:0">
+                <button class="primary" id="sync">Sincronizar</button>
+                <button id="download-all">Baixar todas</button>
+            </div>
+        </div>
+
+        <div id="recs-status" class="notice"></div>
+
+        <div id="recs" class="recs">
+            <p class="muted">
+                Clique em Sincronizar para carregar as recomendações.
+            </p>
+        </div>
+    </section>
+{{end}}

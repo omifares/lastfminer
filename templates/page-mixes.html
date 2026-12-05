@@ -1,0 +1,70 @@
+{{define "page-mixes"}}
+    <section class="page active" id="page-mixes">
+        <div class="head">
+            <div>
+                <h1>Mixes</h1>
+                <p class="sub">Listas e fila de downloads.</p>
+            </div>
+
+            <button class="primary" data-go="editor">Novo mix</button>
+        </div>
+
+        {{if .Mixes}}
+        <div class="mix-list">
+            {{range .Mixes}}
+            <div class="mix-row">
+                <div>
+                    <div class="mix-name">{{.Name}}</div>
+
+                    <div class="details">
+                        {{.Source}} · {{.Tracks}} faixas ·
+                        {{.Schedule}} · {{.UpdateMode}}
+                    </div>
+
+                    <div class="status {{if .Enabled}}on{{end}}">
+                        {{if .Enabled}}Ativo{{else}}Desativado{{end}}
+                    </div>
+                </div>
+
+                <div class="row-actions">
+                    <button type="button" data-run="{{.ID}}">Executar</button>
+                    <button type="button" data-edit="{{.ID}}">Editar</button>
+
+                    <form action="/mix/delete" method="post" data-delete>
+                        <input type="hidden" name="id" value="{{.ID}}">
+                        <button class="danger" type="submit">Excluir</button>
+                    </form>
+                </div>
+
+                <div
+                    class="mix-data hidden"
+                    data-id="{{.ID}}"
+                    data-name="{{.Name}}"
+                    data-source="{{.Source}}"
+                    data-genre="{{.Genre}}"
+                    data-artists="{{range $i,$v := .Artists}}{{if $i}}, {{end}}{{$v}}{{end}}"
+                    data-exclude="{{range $i,$v := .Exclude}}{{if $i}}, {{end}}{{$v}}{{end}}"
+                    data-tracks="{{.Tracks}}"
+                    data-schedule="{{.Schedule}}"
+                    data-update="{{.UpdateMode}}"
+                    data-enabled="{{.Enabled}}"
+                    data-preserve="{{.Preserve}}"
+                    data-manual="{{range .ManualTracks}}{{.Artist}} - {{.Title}}{{"\n"}}{{end}}">
+                </div>
+            </div>
+            {{end}}
+        </div>
+        {{else}}
+        <div class="panel">
+            <p>Nenhum mix criado.</p>
+            <p class="muted">
+                Crie um mix para descobrir faixas no Last.fm,
+                na biblioteca ou numa lista manual.
+            </p>
+            <button class="primary" data-go="editor">Criar primeiro mix</button>
+        </div>
+        {{end}}
+
+        <div id="mix-status" class="notice"></div>
+    </section>
+{{end}}

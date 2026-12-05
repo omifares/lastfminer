@@ -1,0 +1,38 @@
+.shell{min-height:100vh;display:grid;grid-template-columns:220px minmax(0,1fr)}
+.sidebar{background:var(--side);border-right:1px solid var(--line);padding:16px 12px}
+.brand{font-weight:700;padding:8px 10px 20px}
+.brand small{display:block;color:var(--muted);font-weight:400;font-size:11px}
+.nav{display:grid;gap:3px}
+.nav button{border:0;background:none;text-align:left;color:#bbb}
+.nav button.active,.nav button:hover{background:#303030;color:white}
+.foot{color:#777;font-size:11px;margin:25px 10px}
+.main{min-width:0}
+.topbar{height:58px;display:flex;align-items:center;gap:14px;padding:0 24px;border-bottom:1px solid var(--line);background:#1b1b1b}
+.toggle{font-size:18px;padding:5px 10px}.top-title{font-weight:600}
+.content{max-width:1100px;margin:auto;padding:26px}
+.page{display:none}.page.active{display:block}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.shell.collapsed{grid-template-columns:62px minmax(0,1fr)}
+.shell.collapsed .sidebar{padding-left:7px;padding-right:7px}
+.shell.collapsed .brand{font-size:0;padding-left:8px}
+.shell.collapsed .brand:before{content:"LM";font-size:13px}
+.shell.collapsed .brand small,.shell.collapsed .nav-label,.shell.collapsed .foot{display:none}
+.shell.collapsed .nav button{font-size:0;text-align:center;padding:11px 2px}
+.shell.collapsed .nav button:before{content:attr(data-short);font-size:13px}
+.overlay{display:none}
+@media(max-width:720px){
+.shell,.shell.collapsed{display:block}
+.sidebar{position:fixed;z-index:20;inset:0 auto 0 0;width:245px;transform:translateX(-100%);transition:transform .15s}
+.shell.mobile-open .sidebar{transform:translateX(0);box-shadow:8px 0 30px #0008}
+.overlay{position:fixed;inset:0;background:#0009;z-index:19}
+.shell.mobile-open .overlay{display:block}
+.shell.collapsed .brand{font-size:14px}.shell.collapsed .brand:before{content:none}
+.shell.collapsed .brand small,.shell.collapsed .nav-label,.shell.collapsed .foot{display:block}
+.shell.collapsed .nav button{font-size:14px;text-align:left;padding:9px 10px}
+.shell.collapsed .nav button:before{content:none}
+.topbar{padding:0 14px}.content{padding:20px 14px}
+.grid{grid-template-columns:1fr}.full{grid-column:auto}
+.head{align-items:flex-start}.mix-row{grid-template-columns:1fr}
+.import-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

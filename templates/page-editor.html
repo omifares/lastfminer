@@ -1,0 +1,94 @@
+{{define "page-editor"}}
+<section class="page" id="page-editor">
+    <div class="head">
+        <div>
+            <h1 id="editor-title">Novo mix</h1>
+            <p class="sub">Defina origem, filtros e atualização.</p>
+        </div>
+    </div>
+
+    <form id="mix-form" action="/mix/save" method="post" class="panel">
+        <input type="hidden" name="id" id="mix-id">
+
+        <div class="grid">
+            <div>
+                <label for="mix-name">Nome</label>
+                <input id="mix-name" name="name" required>
+            </div>
+
+            <div>
+                <label for="mix-source">Origem</label>
+                <select id="mix-source" name="source">
+                    <option value="lastfm">Last.fm</option>
+                    <option value="library">Biblioteca</option>
+                    <option value="manual">Lista manual</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="mix-genre">Gênero</label>
+                <input id="mix-genre" name="genre" placeholder="Ex.: heavy metal">
+            </div>
+
+            <div>
+                <label for="mix-tracks">Quantidade de faixas</label>
+                <input id="mix-tracks" name="tracks" type="number" min="1" value="15" required>
+            </div>
+
+            <div>
+                <label for="mix-artists">Artistas permitidos (opcional)</label>
+                <input id="mix-artists" name="artists" placeholder="Separados por vírgula">
+            </div>
+
+            <div>
+                <label for="mix-exclude">Artistas excluídos (opcional)</label>
+                <input id="mix-exclude" name="exclude" placeholder="Separados por vírgula">
+            </div>
+
+            <div>
+                <label for="mix-schedule">Agendamento</label>
+                <select id="mix-schedule" name="schedule">
+                    <option value="manual">Manual</option>
+                    <option value="weekly">Semanal</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="mix-update">Atualização</label>
+                <select id="mix-update" name="update_mode">
+                    <option value="append">Adicionar à lista</option>
+                    <option value="replace">Substituir lista</option>
+                </select>
+            </div>
+
+            <div class="full" id="manual-field">
+                <label for="mix-manual">Faixas manuais</label>
+                <textarea
+                    id="mix-manual"
+                    name="manual_tracks"
+                    rows="5"
+                    placeholder="Artista - Faixa">
+                </textarea>
+                <div class="help">Uma faixa por linha.</div>
+            </div>
+
+            <div class="full inline">
+                <input id="mix-enabled" type="checkbox" name="enabled" value="true" checked>
+                <label for="mix-enabled">Ativo para execução semanal</label>
+            </div>
+
+            <div class="full inline">
+                <input id="mix-preserve" type="checkbox" name="preserve" value="true">
+                <label for="mix-preserve">Preservar faixas existentes</label>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="primary" type="submit">Salvar mix</button>
+            <button type="button" data-go="mixes">Cancelar</button>
+        </div>
+
+        <div id="mix-form-status" class="notice"></div>
+    </form>
+</section>
+{{end}}

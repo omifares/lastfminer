@@ -1,0 +1,52 @@
+{{define "navigation"}}
+<nav class="navigation" id="navigation">
+
+    <div class="nav-section">
+        <span class="nav-section-title">Biblioteca</span>
+
+        <button class="nav-item active" data-page="recommendations">
+            <span class="nav-icon">♫</span>
+            <span>Recomendações</span>
+        </button>
+
+        <button class="nav-item" data-page="search">
+            <span class="nav-icon">⌕</span>
+            <span>Pesquisar</span>
+        </button>
+
+        <button class="nav-item" data-page="editor">
+            <span class="nav-icon">✎</span>
+            <span>Editor</span>
+        </button>
+    </div>
+
+    <div class="nav-section">
+        <span class="nav-section-title">Fontes</span>
+
+        <button class="nav-item" data-page="lastfm">
+            <span class="nav-icon">◉</span>
+            <span>Last.fm</span>
+        </button>
+
+        <button class="nav-item" data-page="spotify">
+            <span class="nav-icon">♫</span>
+            <span>Spotify Import</span>
+        </button>
+    </div>
+
+    <div class="nav-section">
+        <span class="nav-section-title">Gerenciamento</span>
+
+        <button class="nav-item" data-page="mixes">
+            <span class="nav-icon">▤</span>
+            <span>Mixes</span>
+        </button>
+
+        <button class="nav-item" data-page="activity">
+            <span class="nav-icon">◷</span>
+            <span>Atividade</span>
+        </button>
+    </div>
+
+</nav>
+{{end}}

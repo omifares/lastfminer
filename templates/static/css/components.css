@@ -1,0 +1,18 @@
+button{cursor:pointer;background:#303030;color:var(--fg);border:1px solid #484848;border-radius:2px;padding:8px 12px}
+button:hover{background:#3b3b3b}
+button.primary{background:#e3e3e3;color:#171717;border-color:#e3e3e3;font-weight:600}
+button.danger{color:#efaaaa}button:disabled{opacity:.5;cursor:not-allowed}
+.panel{background:var(--panel);border:1px solid var(--line);padding:18px;margin-bottom:16px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.notice{white-space:pre-wrap;margin:12px 0;padding:10px 12px;background:#252525;border-left:2px solid #888}
+.notice:empty{display:none}.notice.error{border-color:var(--red);color:#ffbaba}
+.inline{display:flex;align-items:center;gap:8px}.inline input{width:auto}.inline label{margin:0;font-size:13px}
+.mix-list,.recs{border-top:1px solid var(--line)}
+.mix-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:15px 2px;border-bottom:1px solid var(--line);align-items:center}
+.mix-name,.track{font-weight:600}.details,.artist{font-size:12px;color:var(--muted)}
+.status{font-size:11px;color:#aaa;border-left:2px solid #666;padding-left:7px;margin-top:5px}
+.status.on{border-color:#ddd;color:#eee}
+.row-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rec-row{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.rec-main{flex:1;min-width:0}
+.activity{font:12px/1.7 ui-monospace,monospace;max-height:60vh;overflow:auto}
