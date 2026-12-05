@@ -1,0 +1,107 @@
+
+{{define "page-spotify"}}
+<section class="page" id="page-spotify">
+    <div class="head">
+        <div>
+            <h1>Importar Spotify</h1>
+            <p class="sub">
+                Importe uma biblioteca ou playlist exportada em CSV.
+            </p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Arquivo CSV</h2>
+
+        <p class="muted">
+            Selecione um CSV exportado do Spotify.
+            As faixas serão analisadas antes de qualquer download.
+        </p>
+
+        <form
+            id="spotify-form"
+            action="/spotify/import"
+            method="POST"
+            enctype="multipart/form-data">
+
+            <div class="file-drop">
+                <label for="spotify-file">Selecionar arquivo CSV</label>
+                <input
+                    id="spotify-file"
+                    name="file"
+                    type="file"
+                    accept=".csv,text/csv"
+                    required>
+            </div>
+
+            <div class="actions">
+                <button class="primary" id="spotify-upload" type="submit">
+                    Analisar arquivo
+                </button>
+            </div>
+        </form>
+
+        <div id="spotify-status" class="notice"></div>
+    </div>
+
+    <div id="spotify-preview" class="hidden">
+        <div class="panel">
+            <h2 id="spotify-playlist-title">Conteúdo do arquivo</h2>
+
+            <p class="muted">
+                Arquivo: <span id="spotify-filename">—</span>
+            </p>
+
+            <div class="spotify-summary" id="spotify-match-summary"></div>
+
+            <div class="actions" id="spotify-queue-controls">
+                <label class="inline">
+                    <input type="checkbox" id="spotify-select-all">
+                    Selecionar todas as não encontradas
+                </label>
+
+                <span class="help" id="spotify-selected-count">
+                    0 selecionadas
+                </span>
+
+                <button
+                    class="primary"
+                    type="button"
+                    id="spotify-queue-button"
+                    disabled>
+                    Adicionar selecionadas à fila
+                </button>
+            </div>
+
+            <div id="spotify-queue-status" class="notice"></div>
+
+            <div class="table-wrap">
+                <table class="track-table">
+                    <thead>
+                        <tr>
+                            <th>Fila</th>
+                            <th>#</th>
+                            <th>Faixa</th>
+                            <th>Artista</th>
+                            <th>Álbum</th>
+                            <th>Status</th>
+                            <th>Biblioteca</th>
+                            <th>Processamento</th>
+                        </tr>
+                    </thead>
+                    <tbody id="spotify-tracks"></tbody>
+                </table>
+            </div>
+
+            <p class="preview-info" id="spotify-preview-count"></p>
+
+            <div class="spotify-import-stats">
+                <span>Importadas: <strong id="spotify-total">0</strong></span>
+                <span>Ignoradas: <strong id="spotify-skipped">0</strong></span>
+                <span>Duplicadas: <strong id="spotify-duplicates">0</strong></span>
+                <span>Linhas lidas: <strong id="spotify-rows">0</strong></span>
+            </div>
+        </div>
+    </div>
+</section>
+{{end}}

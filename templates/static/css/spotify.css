@@ -1,0 +1,21 @@
+.file-drop{border:1px dashed #555;padding:24px;text-align:center;background:#191919}
+.file-drop input{max-width:420px;margin:12px auto 0}
+.import-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.summary-item{background:#191919;border:1px solid var(--line);padding:12px}
+.summary-item strong{display:block;font-size:20px}
+.summary-item span{color:var(--muted);font-size:11px}
+.table-wrap{overflow-x:auto;border-top:1px solid var(--line)}
+.track-table{width:100%;border-collapse:collapse;text-align:left}
+.track-table th,.track-table td{padding:10px;border-bottom:1px solid var(--line)}
+.track-table th{color:var(--muted);font-size:11px;font-weight:500}
+.track-table td:first-child{color:var(--muted);width:45px}
+.track-table td{font-size:13px}.track-table input[type=checkbox]{width:auto}
+.preview-info{color:var(--muted);font-size:12px;margin-top:10px}
+.spotify-status.exists{color:#86c995}.spotify-status.not_found{color:#8bbcff}
+.spotify-status.ambiguous{color:#e8c879}.spotify-status.unchecked{color:#aaa}
+
+.queue-completed { color: #16a34a; }
+.queue-skipped_existing { color: #0891b2; }
+.queue-failed { color: #dc2626; }
+.queue-queued { color: #ca8a04; }
+.queue-downloading { color: #2563eb; }
