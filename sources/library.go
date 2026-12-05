@@ -48,7 +48,6 @@ func (s *LibrarySource) Discover(
 
 	err = filepath.WalkDir(root, func(path string, entry os.DirEntry, walkErr error) error {
 		if walkErr != nil {
-			// Não abortar a biblioteca toda por causa de um ficheiro inacessível.
 			return nil
 		}
 		if err := ctx.Err(); err != nil {

@@ -8,14 +8,10 @@ import (
 	"github.com/omifares/lastfminer/config"
 )
 
-// Source descobre faixas para um mix.
-// Todas as fontes devolvem config.Track para manter uma interface comum.
 type Source interface {
 	Discover(ctx context.Context, mix config.Mix) ([]config.Track, error)
 }
 
-// LimitTracks remove duplicados e aplica o limite do mix.
-// Um limite <= 0 significa que não há limite explícito.
 func LimitTracks(tracks []config.Track, limit int) []config.Track {
 	result := make([]config.Track, 0, len(tracks))
 	seen := make(map[string]struct{})
@@ -43,7 +39,6 @@ func LimitTracks(tracks []config.Track, limit int) []config.Track {
 	return result
 }
 
-// MatchesFilters aplica os filtros comuns definidos no mix.
 // Genre só pode ser validado quando a fonte disponibiliza o género.
 func MatchesFilters(track config.Track, mix config.Mix) bool {
 	if len(mix.Artists) > 0 && !containsFold(mix.Artists, track.Artist) {
