@@ -21,12 +21,13 @@ export function initNavigation() {
     );
 
     $$("[data-page]").forEach((e) =>
-      e.classList.toggle("active", e.dataset.page === name),
+      { const active = e.dataset.page === name; e.classList.toggle("active", active); if (active) e.setAttribute("aria-current", "page"); else e.removeAttribute("aria-current"); },
     );
 
     if ($("#top-title")) $("#top-title").textContent = titles[name] || name;
 
     shell.classList.remove("mobile-open");
+    $("#toggle")?.setAttribute("aria-expanded", "false");
 
     if (name === "editor" && $("#mix-id") && !$("#mix-id").value)
       document.dispatchEvent(new Event("mix:new"));
@@ -44,9 +45,9 @@ export function initNavigation() {
     if (matchMedia("(max-width:720px)").matches)
       shell.classList.toggle("mobile-open");
     else shell.classList.toggle("collapsed");
+    $("#toggle")?.setAttribute("aria-expanded", String(shell.classList.contains("mobile-open")));
   });
 
-  $("#overlay")?.addEventListener("click", () =>
-    shell.classList.remove("mobile-open"),
+  $("#overlay")?.addEventListener("click", () => { shell.classList.remove("mobile-open"); $("#toggle")?.setAttribute("aria-expanded", "false"); },
   );
 }

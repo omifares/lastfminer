@@ -10,10 +10,12 @@
     <link rel="stylesheet" href="/static/css/layout.css">
     <link rel="stylesheet" href="/static/css/components.css">
     <link rel="stylesheet" href="/static/css/spotify.css">
+    <link rel="stylesheet" href="/static/css/refined.css">
 </head>
 <body>
     <div class="shell" id="shell">
         {{template "navigation" .}}
+        <button id="overlay" class="overlay" aria-label="Fechar menu"></button>
 
         <main class="main">
             {{template "topbar" .}}
@@ -21,6 +23,7 @@
             <div class="content">
                 {{template "page-mixes" .}}
                 {{template "page-editor" .}}
+                {{template "page-search" .}}
                 {{template "page-spotify" .}}
                 {{template "page-recommendations" .}}
                 {{template "page-lastfm" .}}

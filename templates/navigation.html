@@ -1,10 +1,11 @@
 {{define "navigation"}}
-<nav class="navigation" id="navigation">
+<nav class="navigation" id="navigation" aria-label="Navegação principal">
+    <div class="nav-brand"><span class="brand-icon">♫</span><div><strong>Last.fm Miner</strong><small>Biblioteca musical</small></div></div>
 
     <div class="nav-section">
         <span class="nav-section-title">Biblioteca</span>
 
-        <button class="nav-item active" data-page="recommendations">
+        <button class="nav-item" data-page="recommendations">
             <span class="nav-icon">♫</span>
             <span>Recomendações</span>
         </button>
@@ -37,7 +38,7 @@
     <div class="nav-section">
         <span class="nav-section-title">Gerenciamento</span>
 
-        <button class="nav-item" data-page="mixes">
+        <button class="nav-item active" data-page="mixes" aria-current="page">
             <span class="nav-icon">▤</span>
             <span>Mixes</span>
         </button>
