@@ -16,4 +16,7 @@ type Handler struct {
 		config.Config,
 		config.Mix,
 	) (int, int, error)
+
+	SpotifyImportDir  string
+	SpotifyLibraryDir string
 }

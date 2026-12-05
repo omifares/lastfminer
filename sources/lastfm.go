@@ -103,7 +103,6 @@ func (s *LastFMSource) Discover(
 		tracks = append(tracks, track)
 	}
 
-	// O limite pertence ao mix; se não estiver definido, usa o limite global.
 	limit := mix.Tracks
 	return LimitTracks(tracks, limit), nil
 }
