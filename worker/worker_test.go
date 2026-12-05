@@ -18,13 +18,13 @@ func TestRunProcessesJobsAndReportsResults(t *testing.T) {
 	Run(
 		context.Background(),
 		jobs,
-		func(_ context.Context, job Job) error {
+		func(_ context.Context, job Job) (DownloadStatus, error) {
 			downloaded = append(downloaded, job)
 
 			if job.Track == "Song B" {
-				return errors.New("falha simulada")
+				return "", errors.New("falha simulada")
 			}
-			return nil
+			return DownloadCompleted, nil
 		},
 		func(result Result) {
 			results = append(results, result)
@@ -57,9 +57,9 @@ func TestRunStopsWhenQueueIsClosed(t *testing.T) {
 	Run(
 		context.Background(),
 		jobs,
-		func(context.Context, Job) error {
+		func(context.Context, Job) (DownloadStatus, error) {
 			called = true
-			return nil
+			return DownloadCompleted, nil
 		},
 		nil,
 	)
@@ -75,8 +75,19 @@ func TestRunStopsWhenContextIsCancelled(t *testing.T) {
 
 	jobs := make(chan Job)
 
-	Run(ctx, jobs, func(context.Context, Job) error {
+	Run(ctx, jobs, func(context.Context, Job) (DownloadStatus, error) {
 		t.Error("downloader não deveria ser chamado")
-		return nil
+		return DownloadCompleted, nil
 	}, nil)
+}
+
+func TestSkippedExisting(t *testing.T) {
+	jobs := make(chan Job, 1)
+	jobs <- Job{}
+	close(jobs)
+	Run(context.Background(), jobs, func(context.Context, Job) (DownloadStatus, error) { return DownloadSkippedExisting, nil }, func(r Result) {
+		if r.Status != DownloadSkippedExisting || r.Err != nil {
+			t.Fatal(r)
+		}
+	})
 }

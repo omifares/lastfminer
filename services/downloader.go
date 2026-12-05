@@ -2,6 +2,7 @@ package services
 
 import (
 	"fmt"
+	"github.com/omifares/lastfminer/worker"
 	"io"
 	"log"
 	"net/http"
@@ -10,7 +11,7 @@ import (
 	"strings"
 )
 
-func DownloadWithYtdlp(artist string, track string, outputdir string) error {
+func DownloadWithYtdlp(artist string, track string, outputdir string) (worker.DownloadStatus, error) {
 	album, year, coverURL, trackNum := FetchMetadata(artist, track)
 
 	var albumFolderName string
@@ -35,7 +36,7 @@ func DownloadWithYtdlp(artist string, track string, outputdir string) error {
 
 	if _, err := os.Stat(finalMp3Path); err == nil {
 		log.Printf("▶️ [Ignorado] A faixa já existe na biblioteca Gonic: %s", finalMp3Path)
-		return nil
+		return worker.DownloadSkippedExisting, nil
 	}
 
 	_ = os.MkdirAll(albumFolder, 0755)
@@ -85,7 +86,7 @@ func DownloadWithYtdlp(artist string, track string, outputdir string) error {
 
 	out, err := cmd.CombinedOutput()
 	if err != nil {
-		return fmt.Errorf("Erro no yt-dlp: %v | Log: %s", err, string(out))
+		return "", fmt.Errorf("Erro no yt-dlp: %v | Log: %s", err, string(out))
 	}
 
 	mid3v2Args := []string{
@@ -98,5 +99,5 @@ func DownloadWithYtdlp(artist string, track string, outputdir string) error {
 		log.Printf("Aviso: Falha ao embutir capa com mid3v2: %v | Log: %s", errMid3, string(outMid3))
 	}
 
-	return nil
+	return worker.DownloadCompleted, nil
 }
