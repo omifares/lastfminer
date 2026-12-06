@@ -5,11 +5,18 @@ import { initLastFM } from "./lastfm.js";
 import { initSpotify } from "./spotify.js";
 import { initActivity } from "./activity.js";
 
-document.addEventListener("DOMContentLoaded", () => {
-  initNavigation();
-  initMixes();
-  initDownloads();
-  initLastFM();
-  initSpotify();
-  initActivity();
-});
+function init() {
+  for (const initialize of [initNavigation, initDownloads, initLastFM, initMixes, initSpotify, initActivity]) {
+    try {
+      initialize();
+    } catch (error) {
+      console.error(`[UI] ${initialize.name}:`, error);
+    }
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init, { once: true });
+} else {
+  init();
+}

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"encoding/hex"
 	"encoding/json"
@@ -442,7 +443,14 @@ func handleSync(w http.ResponseWriter, r *http.Request) {
 	recsMutex.Lock()
 	lastRecs = append([]services.Recommendation(nil), recs...)
 	recsMutex.Unlock()
-	tmpl.ExecuteTemplate(w, "recs_list", recs)
+	var rendered bytes.Buffer
+	if err := tmpl.ExecuteTemplate(&rendered, "recs_list", recs); err != nil {
+		log.Printf("[WEB] Erro ao renderizar recomendações: %v", err)
+		http.Error(w, "Erro ao renderizar recomendações.", http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	_, _ = w.Write(rendered.Bytes())
 }
 
 func handleDownload(w http.ResponseWriter, r *http.Request) {

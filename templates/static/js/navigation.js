@@ -16,6 +16,7 @@ export function initNavigation() {
   };
 
   function page(name) {
+    if (!$("#page-" + name)) return;
     $$(".page").forEach((e) =>
       e.classList.toggle("active", e.id === "page-" + name),
     );

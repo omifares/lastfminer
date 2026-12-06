@@ -21,3 +21,14 @@
         </div>
     </section>
 {{end}}
+
+{{define "recs_list"}}
+{{range .}}
+<div class="rec-row">
+    <div class="rec-main"><div class="track">{{.Track}}</div><div class="artist">{{.Artist}}</div></div>
+    <button type="button" data-download-track data-artist="{{.Artist}}" data-track="{{.Track}}">Adicionar à fila</button>
+</div>
+{{else}}
+<p class="muted">Nenhuma recomendação encontrada.</p>
+{{end}}
+{{end}}

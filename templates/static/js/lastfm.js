@@ -34,6 +34,7 @@ export function initLastFM() {
       const r = await fetch("/sync");
       const t = await r.text();
       if (!r.ok) throw Error(t.replace(/<[^>]*>/g, " ").trim());
+      if (!t.trim()) throw Error("O servidor retornou uma lista vazia sem conteúdo.");
       $("#recs").innerHTML = t;
       status($("#recs-status"), "Sincronização concluída.");
       bindRecs();

@@ -3,7 +3,6 @@ package services
 import (
 	"encoding/json"
 	"fmt"
-	"io"
 	"net/http"
 
 	"github.com/omifares/lastfminer/config"
@@ -24,9 +23,10 @@ func FetchRecommendations(cfg config.Config) ([]Recommendation, error) {
 		return nil, fmt.Errorf("status HTTP %d", resp.StatusCode)
 	}
 
-	body, _ := io.ReadAll(resp.Body)
 	var data map[string]any
-	json.Unmarshal(body, &data)
+	if err := json.NewDecoder(resp.Body).Decode(&data); err != nil {
+		return nil, fmt.Errorf("resposta inválida do Last.fm: %w", err)
+	}
 
 	var recs []Recommendation
 	if playlist, ok := data["playlist"].([]any); ok {
