@@ -80,6 +80,7 @@ func executeMix(
 		stateTracks = append(stateTracks, mixes.Track{
 			Artist: track.Artist,
 			Title:  track.Title,
+			Album:  track.Album,
 		})
 	}
 
@@ -106,6 +107,7 @@ func executeMix(
 		if !enqueue(services.Recommendation{
 			Artist: track.Artist,
 			Track:  track.Title,
+			Album:  track.Album,
 		}) {
 			break
 		}
@@ -191,7 +193,7 @@ func init() {
 				escapeHTML(rec.Track),
 			))
 
-			return services.DownloadWithYtdlp(rec.Artist, rec.Track, OutputDir)
+			return services.DownloadTrackWithYtdlp(ctx, rec.Artist, rec.Track, rec.Album, OutputDir, DownloadDir)
 		},
 		func(result worker.Result) {
 			rec := result.Job
@@ -456,13 +458,14 @@ func handleSync(w http.ResponseWriter, r *http.Request) {
 func handleDownload(w http.ResponseWriter, r *http.Request) {
 	artist := strings.TrimSpace(r.FormValue("artist"))
 	track := strings.TrimSpace(r.FormValue("track"))
+	album := strings.TrimSpace(r.FormValue("album"))
 
 	if artist == "" || track == "" {
 		http.Error(w, "Artista e faixa são obrigatórios.", http.StatusBadRequest)
 		return
 	}
 
-	if !enqueue(services.Recommendation{Artist: artist, Track: track}) {
+	if !enqueue(services.Recommendation{Artist: artist, Track: track, Album: album}) {
 		http.Error(w, "Fila cheia. Tente novamente mais tarde.", http.StatusServiceUnavailable)
 		return
 	}
@@ -713,6 +716,7 @@ func dispatchSpotifyPending() {
 			job := worker.Job{
 				Artist:     result.Track.Artist,
 				Track:      result.Track.Title,
+				Album:      result.Track.Album,
 				ImportID:   imported.ID,
 				TrackIndex: index,
 			}
