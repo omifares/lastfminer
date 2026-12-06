@@ -91,3 +91,30 @@ func TestSkippedExisting(t *testing.T) {
 		}
 	})
 }
+
+func TestRunPreservesAlbumHintAndCancellationContext(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	jobs := make(chan Job, 1)
+	want := Job{Artist: "†††", Track: "A: 100%", Album: "Goodnight, God Bless, I Love U, Delete."}
+	jobs <- want
+	close(jobs)
+	called := false
+	Run(ctx, jobs, func(gotCtx context.Context, got Job) (DownloadStatus, error) {
+		called = true
+		if gotCtx != ctx {
+			t.Fatal("downloader did not receive the caller's cancellation context")
+		}
+		if got != want {
+			t.Fatalf("job changed in queue: got %#v, want %#v", got, want)
+		}
+		return DownloadCompleted, nil
+	}, func(result Result) {
+		if result.Job != want || result.Err != nil || result.Status != DownloadCompleted {
+			t.Fatalf("result lost metadata or status: %#v", result)
+		}
+	})
+	if !called {
+		t.Fatal("downloader was not called")
+	}
+}

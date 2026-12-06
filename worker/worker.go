@@ -8,6 +8,7 @@ import (
 type Job struct {
 	Artist     string `json:"artist"`
 	Track      string `json:"track"`
+	Album      string `json:"album,omitempty"`
 	ImportID   string `json:"import_id,omitempty"`
 	TrackIndex int    `json:"track_index,omitempty"`
 }

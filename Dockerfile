@@ -1,7 +1,7 @@
 # --- Compilation ---
 FROM golang:alpine AS builder
 WORKDIR /app
-COPY go.mod ./
+COPY go.mod go.sum ./
 COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o lastfm-miner main.go
 
@@ -9,17 +9,14 @@ RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o lastfm-miner main.go
 FROM alpine:latest
 
 # Dependencies
-# - ffmpeg: Audio convertion
+# - ffmpeg: Audio extraction/conversion and ffprobe validation
 # - nodejs: JS Runtime for yt-dlp (SABR)
-# - python3: Needed by yt-dlp
-# - py-mutagem: Used to chage mp3 cover
+# - python3: yt-dlp and the embedded metadata writer
+# - py3-mutagen: ID3 tags and artwork without re-encoding audio
 # - curl: To download yt-dlp
 RUN apk add --no-cache ffmpeg nodejs python3 py3-mutagen curl ca-certificates && \
-    printf '#!/bin/sh\nexec python3 -c "from mutagen._tools.mid3v2 import entry_point; entry_point()" "$@"\n' \
-      > /usr/local/bin/mid3v2 && \
-    chmod +x /usr/local/bin/mid3v2 && \
-    mid3v2 --help >/dev/null && \
-    curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp \
+    python3 -c 'import mutagen.id3' && \
+    curl -fL https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp \
       -o /usr/local/bin/yt-dlp && \
     chmod a+rx /usr/local/bin/yt-dlp
 
@@ -27,10 +24,8 @@ WORKDIR /app
 COPY --from=builder /app/lastfm-miner .
 COPY templates/ ./templates/
 
-# YT-DLP Configs
-RUN mkdir -p /root/.config/yt-dlp && \
-    echo "--js-runtimes node" >> /root/.config/yt-dlp/config && \
-    echo "--remote-components ejs:github" >> /root/.config/yt-dlp/config
+# System-wide config is also readable when Compose runs as UID/GID 1000.
+RUN printf '%s\n' '--js-runtimes node' '--remote-components ejs:github' > /etc/yt-dlp.conf
 
 EXPOSE 8080
 
